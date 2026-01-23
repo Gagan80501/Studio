@@ -35,17 +35,17 @@ const prompt = ai.definePrompt({
   name: 'predictDogBreedFromImagePrompt',
   input: {schema: PredictDogBreedFromImageInputSchema},
   output: {schema: PredictDogBreedFromImageOutputSchema},
-  prompt: `Analyze the following image of a dog and identify its breed.
+  prompt: `You are an expert dog breed identifier. Analyze the image provided and return ONLY a valid JSON object that adheres to the provided output schema.
 
-  Your response must be a JSON object matching the provided schema.
+Your task is to:
+1. Identify the dog's breed.
+2. Provide a confidence score for your prediction, from 0.0 to 1.0.
+3. Write a brief, one or two-sentence description of the breed's key characteristics.
+4. Set 'needsMoreImages' to true if your confidence score is below 0.7, otherwise set it to false.
 
-  - Predict the breed.
-  - Provide a confidence score between 0.0 and 1.0.
-  - Write a short description of the breed's characteristics.
-  - If the confidence score is less than 0.7, set 'needsMoreImages' to true.
+Do not include any text, markdown, or commentary outside of the JSON object itself.
 
-  Image: {{media url=photoDataUri}}
-`,
+Image to analyze: {{media url=photoDataUri}}`,
 });
 
 const predictDogBreedFromImageFlow = ai.defineFlow(

@@ -37,6 +37,8 @@ const prompt = ai.definePrompt({
   output: {schema: PredictDogBreedFromImageOutputSchema},
   prompt: `You are an expert in identifying dog breeds. Analyze the image and predict the breed of the dog.
 
+  Your output MUST be a valid JSON object that conforms to the output schema.
+
   Return a confidence score (0-1) for your prediction.
   Also, provide a brief description of the breed.
   If your confidence is below 0.7, set the 'needsMoreImages' field to true, otherwise set it to false.

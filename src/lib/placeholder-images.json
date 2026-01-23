@@ -89,6 +89,54 @@
       "description": "The Canine Corner logo",
       "imageUrl": "https://images.unsplash.com/photo-1637962032623-a692b4bd4a84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxsb2dvJTIwYnJhbmR8ZW58MHx8fHwxNzY5MTY2NzI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "logo brand"
+    },
+    {
+      "id": "food-oceanic-salmon-feast",
+      "description": "Oceanic Salmon Feast dog food",
+      "imageUrl": "https://images.unsplash.com/photo-1585848970924-5e8106a71e23?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkb2clMjBmb29kJTIwa2liYmxlfGVufDB8fHx8MTc2OTE5MDk4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dog food"
+    },
+    {
+      "id": "food-puppy-power-chicken",
+      "description": "Puppy Power Chicken dog food",
+      "imageUrl": "https://images.unsplash.com/photo-1593134257782-e895c7c79618?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwdXBweSUyMHBsYXlpbmd8ZW58MHx8fHwxNzY5MTkwOTg2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "puppy playing"
+    },
+    {
+      "id": "food-gentle-tummy-lamb",
+      "description": "Gentle Tummy Lamb dog food",
+      "imageUrl": "https://images.unsplash.com/photo-1616493635395-6b55e1c21b22?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyYXclMjBkb2clMjBmb29kfGVufDB8fHx8MTc2OTE5MDk4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "raw dog"
+    },
+    {
+      "id": "food-primal-raw-toppers",
+      "description": "Primal Raw Toppers for dogs",
+      "imageUrl": "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkb2clMjBlYXRpbmd8ZW58MHx8fHwxNzY5MTkwOTg2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dog eating"
+    },
+    {
+      "id": "food-senior-vitality-chicken",
+      "description": "Senior Vitality Chicken dog food",
+      "imageUrl": "https://images.unsplash.com/photo-1565780302842-36c1c8762744?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzZW5pb3IlMjBkb2d8ZW58MHx8fHwxNzY5MTkwOTg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "senior dog"
+    },
+    {
+      "id": "food-weight-management-turkey",
+      "description": "Weight Management Turkey dog food",
+      "imageUrl": "https://images.unsplash.com/photo-1530031042076-7e5436a3138f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBob2xkaW5nJTIwZG9nfGVufDB8fHx8MTc2OTE5MDk4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man holding dog"
+    },
+    {
+      "id": "food-small-breed-beef-barley",
+      "description": "Small Breed Beef & Barley dog food",
+      "imageUrl": "https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzbWFsbCUyMGRvZ3xlbnwwfHx8fDE3NjkxOTA5ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "small dog"
+    },
+    {
+      "id": "food-large-breed-joint-support",
+      "description": "Large Breed Joint Support dog food",
+      "imageUrl": "https://images.unsplash.com/photo-1587764379873-9781a94c1f9e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsYXJnZSUyMGRvZ3xlbnwwfHx8fDE3NjkxOTA5ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "large dog"
     }
   ]
 }

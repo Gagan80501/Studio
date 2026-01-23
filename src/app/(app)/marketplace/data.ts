@@ -14,7 +14,7 @@ export type Product = {
     imageId: string;
 };
 
-const sellers = {
+export const sellers = {
     pawsAndPlay: {
         name: 'Paws & Play',
         location: 'New York, NY',

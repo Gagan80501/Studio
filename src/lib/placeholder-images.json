@@ -5,6 +5,90 @@
       "description": "A placeholder image of a cute dog waiting to be identified.",
       "imageUrl": "https://images.unsplash.com/photo-1623865766092-3e5ab9882b21?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkb2clMjBjdXRlfGVufDB8fHx8MTc2OTE4ODk1N3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "dog cute"
+    },
+    {
+      "id": "product-dura-chew-bone",
+      "description": "DuraChew Bone",
+      "imageUrl": "https://images.unsplash.com/photo-1575296176992-374aeda86130?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkb2clMjBjaGV3fGVufDB8fHx8MTc2OTE4OTUwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dog chew"
+    },
+    {
+      "id": "product-brainy-puzzle-feeder",
+      "description": "Brainy Puzzle Feeder",
+      "imageUrl": "https://images.unsplash.com/photo-1654459086962-7670876481f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkb2clMjBwdXp6bGV8ZW58MHx8fHwxNzY5MTg5NTA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dog puzzle"
+    },
+    {
+      "id": "product-ortho-dream-bed",
+      "description": "OrthoDream Bed",
+      "imageUrl": "https://images.unsplash.com/photo-1615751072497-5f5169febe17?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkb2clMjBiZWR8ZW58MHx8fHwxNzY5MDgwNjc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dog bed"
+    },
+    {
+      "id": "product-classic-leather-collar",
+      "description": "Classic Leather Collar",
+      "imageUrl": "https://images.unsplash.com/photo-1524698604136-5a02fb1f7ec9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkb2clMjBjb2xsYXJ8ZW58MHx8fHwxNzY5MTg5NTA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dog collar"
+    },
+    {
+      "id": "product-tough-rope-toy",
+      "description": "Tough Rope Toy",
+      "imageUrl": "https://images.unsplash.com/photo-1618397360709-9dd900837411?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkb2clMjB0b3l8ZW58MHx8fHwxNzY5MDk1OTgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dog toy"
+    },
+    {
+      "id": "product-agility-weave-poles",
+      "description": "Agility Weave Poles",
+      "imageUrl": "https://images.unsplash.com/photo-1546815708-410983510897?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkb2clMjBhZ2lsaXR5fGVufDB8fHx8MTc2OTE3MjU4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dog agility"
+    },
+    {
+      "id": "product-gentle-grooming-glove",
+      "description": "Gentle Grooming Glove",
+      "imageUrl": "https://images.unsplash.com/photo-1588269845464-8993565cac3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkb2clMjBncm9vbWluZ3xlbnwwfHx8fDE3NjkxODk1MDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dog grooming"
+    },
+    {
+      "id": "product-plush-squeaky-toy",
+      "description": "Plush Squeaky Toy",
+      "imageUrl": "https://images.unsplash.com/photo-1751127659089-fb4cd1283965?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzcXVlYWt5JTIwdG95fGVufDB8fHx8MTc2OTE4OTUwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "squeaky toy"
+    },
+    {
+      "id": "product-heavy-duty-leash",
+      "description": "Heavy Duty Leash",
+      "imageUrl": "https://images.unsplash.com/photo-1555265626-8ed04bde01a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkb2clMjBsZWFzaHxlbnwwfHx8fDE3NjkxODk1MDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dog leash"
+    },
+    {
+      "id": "product-cooling-mat",
+      "description": "Cooling Mat",
+      "imageUrl": "https://images.unsplash.com/photo-1766753940275-a2c2ba7392b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb29saW5nJTIwbWF0fGVufDB8fHx8MTc2OTE4OTUwM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cooling mat"
+    },
+    {
+      "id": "product-tiny-tennis-balls",
+      "description": "Tiny Tennis Balls",
+      "imageUrl": "https://images.unsplash.com/photo-1614036387281-6ec2ad20a05a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0ZW5uaXMlMjBiYWxsc3xlbnwwfHx8fDE3NjkxODk1MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tennis balls"
+    },
+    {
+      "id": "product-elegant-silk-pillow",
+      "description": "Elegant Silk Pillow",
+      "imageUrl": "https://images.unsplash.com/photo-1597674078063-87f8b9e336bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkb2clMjBwaWxsb3d8ZW58MHx8fHwxNzY5MTg5NTA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dog pillow"
+    },
+    {
+      "id": "seller-paws-play",
+      "description": "Paws & Play logo",
+      "imageUrl": "https://images.unsplash.com/photo-1637962032623-a692b4bd4a84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxsb2dvJTIwYnJhbmR8ZW58MHx8fHwxNzY5MTY2NzI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "logo brand"
+    },
+    {
+      "id": "seller-canine-corner",
+      "description": "The Canine Corner logo",
+      "imageUrl": "https://images.unsplash.com/photo-1637962032623-a692b4bd4a84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxsb2dvJTIwYnJhbmR8ZW58MHx8fHwxNzY5MTY2NzI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "logo brand"
     }
   ]
 }

@@ -19,6 +19,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { DoggoAssistantWidget } from '@/components/doggo-assistant-widget';
+import { UserProvider, useUser } from '@/hooks/use-user';
 
 const navItems = [
   { href: '/nutritious-food', label: 'Nutritious Food' },
@@ -31,12 +32,22 @@ const navItems = [
 function Header() {
   const pathname = usePathname();
   const { itemCount } = useCart();
+  const { user } = useUser();
   const [open, setOpen] = React.useState(false);
   const [isMounted, setIsMounted] = React.useState(false);
 
   React.useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  const getInitials = (name: string) => {
+    if (!name) return '';
+    const names = name.split(' ');
+    if (names.length > 1) {
+      return `${names[0][0]}${names[names.length - 1][0]}`.toUpperCase();
+    }
+    return name.substring(0, 2).toUpperCase();
+  };
 
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur-sm">
@@ -143,7 +154,7 @@ function Header() {
                   className="relative h-8 w-8 rounded-full"
                 >
                   <Avatar className="h-8 w-8">
-                    <AvatarFallback>JD</AvatarFallback>
+                    <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
@@ -151,10 +162,10 @@ function Header() {
                 <DropdownMenuLabel className="font-normal">
                   <div className="flex flex-col space-y-1">
                     <p className="text-sm font-medium leading-none">
-                      Jane Doe
+                      {user.name}
                     </p>
                     <p className="text-xs leading-none text-muted-foreground">
-                      jane.doe@example.com
+                      {user.email}
                     </p>
                   </div>
                 </DropdownMenuLabel>
@@ -204,7 +215,9 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <CartProvider>
-      <AppLayoutContent>{children}</AppLayoutContent>
+      <UserProvider>
+        <AppLayoutContent>{children}</AppLayoutContent>
+      </UserProvider>
     </CartProvider>
   );
 }

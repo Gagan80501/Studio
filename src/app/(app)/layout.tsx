@@ -120,14 +120,7 @@ function Header() {
             </SheetContent>
           </Sheet>
         ) : (
-          <Button
-            variant="ghost"
-            className="mr-2 px-0 text-base hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 md:hidden"
-            disabled
-          >
-            <Menu className="h-5 w-5" />
-            <span className="sr-only">Toggle Menu</span>
-          </Button>
+          <div className="mr-2 h-10 w-10 px-0 md:hidden" />
         )}
         <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
           <div className="relative">
@@ -186,15 +179,7 @@ function Header() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button
-              variant="ghost"
-              className="relative h-8 w-8 rounded-full"
-              disabled
-            >
-              <Avatar className="h-8 w-8">
-                <AvatarFallback>JD</AvatarFallback>
-              </Avatar>
-            </Button>
+            <div className="relative h-8 w-8 rounded-full" />
           )}
         </div>
       </div>

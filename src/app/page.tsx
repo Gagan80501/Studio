@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
 
 export default function Home() {
-  redirect('/breed-predictor');
+  redirect('/nutritious-food');
 }

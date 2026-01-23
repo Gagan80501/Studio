@@ -4,8 +4,8 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'Breed Reveal',
-  description: 'Upload a dog photo and discover its breed!',
+  title: 'WoofWise',
+  description: 'Nutritious food, marketplace, and more for your dog.',
 };
 
 export default function RootLayout({

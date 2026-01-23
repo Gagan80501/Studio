@@ -1,1 +1,5 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/doggo-assistant.ts';
+import '@/ai/flows/predict-dog-breed-from-image.ts';

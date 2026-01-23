@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "dog-placeholder",
+      "description": "A placeholder image of a cute dog waiting to be identified.",
+      "imageUrl": "https://images.unsplash.com/photo-1623865766092-3e5ab9882b21?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkb2clMjBjdXRlfGVufDB8fHx8MTc2OTE4ODk1N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dog cute"
+    }
+  ]
 }

@@ -29,16 +29,11 @@ const navItems = [
   { href: '/contact', label: 'Contact' },
 ];
 
-function Header() {
+function Header({ isMounted }: { isMounted: boolean }) {
   const pathname = usePathname();
   const { itemCount } = useCart();
   const { user } = useUser();
   const [open, setOpen] = React.useState(false);
-  const [isMounted, setIsMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   const getInitials = (name: string) => {
     if (!name) return '';
@@ -196,7 +191,7 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="relative flex min-h-screen flex-col">
-      <Header />
+      <Header isMounted={isMounted} />
       <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
       {isMounted ? <DoggoAssistantWidget /> : null}
     </div>

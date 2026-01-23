@@ -18,11 +18,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { DoggoAssistantWidget } from '@/components/doggo-assistant-widget';
 
 const navItems = [
   { href: '/nutritious-food', label: 'Nutritious Food' },
   { href: '/marketplace', label: 'Marketplace' },
-  { href: '/doggo-assistant', label: 'Forum' },
   { href: '/breed-predictor', label: 'Breed Origins' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
@@ -196,6 +196,7 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
     <div className="relative flex min-h-screen flex-col">
       <Header />
       <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+      <DoggoAssistantWidget />
     </div>
   );
 }

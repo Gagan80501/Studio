@@ -11,17 +11,10 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { foodProducts } from './data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { useToast } from '@/hooks/use-toast';
+import { useCart } from '@/hooks/use-cart';
 
 export default function NutritiousFoodPage() {
-  const { toast } = useToast();
-
-  const handleAddToCart = (productName: string) => {
-    toast({
-      title: 'Added to Cart',
-      description: `${productName} has been added to your cart.`,
-    });
-  };
+  const { addToCart } = useCart();
 
   return (
     <div className="container mx-auto p-4">
@@ -92,7 +85,7 @@ export default function NutritiousFoodPage() {
                   </p>
                   <Button
                     size="sm"
-                    onClick={() => handleAddToCart(product.name)}
+                    onClick={() => addToCart(product)}
                   >
                     <ShoppingCart className="mr-2 h-4 w-4" />
                     Add to Cart

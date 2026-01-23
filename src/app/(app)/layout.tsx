@@ -2,151 +2,137 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  Bone,
-  Store,
-  MessagesSquare,
-  PawPrint,
-  Info,
-  Mail,
-  Dog,
-} from 'lucide-react';
-import {
-  SidebarProvider,
-  Sidebar,
-  SidebarHeader,
-  SidebarContent,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarTrigger,
-  SidebarInset,
-} from '@/components/ui/sidebar';
+import { Dog, ShoppingCart, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { CartProvider, useCart } from '@/hooks/use-cart';
+import { Badge } from '@/components/ui/badge';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { cn } from '@/lib/utils';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import React from 'react';
 
-export default function AppLayout({ children }: { children: React.ReactNode }) {
+const navItems = [
+  { href: '/nutritious-food', label: 'Nutritious Food' },
+  { href: '/marketplace', label: 'Marketplace' },
+  { href: '/doggo-assistant', label: 'Forum' },
+  { href: '/breed-predictor', label: 'Breed Origins' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+
+function Header() {
   const pathname = usePathname();
-
-  const getTitle = () => {
-    switch (pathname) {
-      case '/breed-predictor':
-        return 'Breed Origins';
-      case '/doggo-assistant':
-        return 'Forum';
-      case '/nutritious-food':
-        return 'Nutritious Food';
-      case '/marketplace':
-        return 'Marketplace';
-      case '/about':
-        return 'About';
-      case '/contact':
-        return 'Contact';
-      default:
-        return 'WoofWise';
-    }
-  };
+  const { itemCount } = useCart();
+  const [open, setOpen] = React.useState(false);
 
   return (
-    <SidebarProvider>
-      <Sidebar>
-        <SidebarHeader>
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="h-8 w-8 text-primary">
-              <Dog className="h-6 w-6" />
-            </Button>
-            <h1 className="font-headline text-xl font-bold text-foreground">
+    <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur-sm">
+      <div className="container flex h-16 items-center">
+        <div className="mr-4 hidden md:flex">
+          <Link href="/" className="mr-6 flex items-center space-x-2">
+            <Dog className="h-6 w-6 text-primary" />
+            <span className="hidden font-headline text-2xl font-bold sm:inline-block">
               WoofWise
-            </h1>
+            </span>
+          </Link>
+          <nav className="flex items-center space-x-6 text-sm font-medium">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  'transition-colors hover:text-foreground/80',
+                  pathname === item.href
+                    ? 'text-foreground'
+                    : 'text-foreground/60'
+                )}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild>
+            <Button
+              variant="ghost"
+              className="mr-2 px-0 text-base hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 md:hidden"
+            >
+              <Menu className="h-5 w-5" />
+              <span className="sr-only">Toggle Menu</span>
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="pr-0">
+            <Link
+              href="/"
+              className="mb-4 flex items-center"
+              onClick={() => setOpen(false)}
+            >
+              <Dog className="mr-2 h-6 w-6 text-primary" />
+              <span className="font-headline text-2xl font-bold">
+                WoofWise
+              </span>
+            </Link>
+            <div className="my-4 h-[calc(100vh-8rem)] pb-10 pl-6">
+              <div className="flex flex-col space-y-3">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      'transition-colors hover:text-foreground',
+                      pathname === item.href
+                        ? 'text-foreground'
+                        : 'text-foreground/60'
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </SheetContent>
+        </Sheet>
+        <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
+          <div className="relative">
+            <Button asChild variant="ghost" size="icon">
+              <Link href="/cart">
+                <ShoppingCart className="h-5 w-5" />
+                <span className="sr-only">Shopping Cart</span>
+                {itemCount > 0 && (
+                  <Badge
+                    variant="destructive"
+                    className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full p-0 text-xs"
+                  >
+                    {itemCount}
+                  </Badge>
+                )}
+              </Link>
+            </Button>
           </div>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname === '/nutritious-food'}
-                tooltip={{ children: 'Nutritious Food' }}
-              >
-                <Link href="/nutritious-food">
-                  <Bone />
-                  <span>Nutritious Food</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname === '/marketplace'}
-                tooltip={{ children: 'Marketplace' }}
-              >
-                <Link href="/marketplace">
-                  <Store />
-                  <span>Marketplace</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname === '/doggo-assistant'}
-                tooltip={{ children: 'Forum' }}
-              >
-                <Link href="/doggo-assistant">
-                  <MessagesSquare />
-                  <span>Forum</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname === '/breed-predictor'}
-                tooltip={{ children: 'Breed Origins' }}
-              >
-                <Link href="/breed-predictor">
-                  <PawPrint />
-                  <span>Breed Origins</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname === '/about'}
-                tooltip={{ children: 'About' }}
-              >
-                <Link href="/about">
-                  <Info />
-                  <span>About</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname === '/contact'}
-                tooltip={{ children: 'Contact' }}
-              >
-                <Link href="/contact">
-                  <Mail />
-                  <span>Contact</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarContent>
-      </Sidebar>
-      <SidebarInset>
-        <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6 sm:py-2">
-          <SidebarTrigger className="md:hidden" />
-          <h1 className="font-headline text-2xl font-semibold text-foreground">
-            {getTitle()}
-          </h1>
-        </header>
-        <main className="flex flex-1 flex-col overflow-auto p-4 sm:px-6">
-          {children}
-        </main>
-      </SidebarInset>
-    </SidebarProvider>
+          <Avatar className="h-8 w-8">
+            <AvatarFallback>S</AvatarFallback>
+          </Avatar>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function AppLayoutContent({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative flex min-h-screen flex-col">
+      <Header />
+      <main className="flex-1">{children}</main>
+    </div>
+  );
+}
+
+export default function AppLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <CartProvider>
+      <AppLayoutContent>{children}</AppLayoutContent>
+    </CartProvider>
   );
 }

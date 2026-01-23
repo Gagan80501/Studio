@@ -17,12 +17,6 @@ import { predictDogBreedFromImage } from './actions';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
 import type { PredictDogBreedFromImageOutput } from '@/ai/flows/predict-dog-breed-from-image';
-import { cn } from '@/lib/utils';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-
-const placeholderImage = PlaceHolderImages.find(
-  (img) => img.id === 'dog-placeholder'
-)!;
 
 export default function BreedPredictorPage() {
   const [preview, setPreview] = useState<string | null>(null);
@@ -82,10 +76,10 @@ export default function BreedPredictorPage() {
   const confidenceValue = prediction ? prediction.confidence * 100 : 0;
   const confidenceColor =
     confidenceValue > 70
-      ? 'bg-green-500'
+      ? 'bg-primary'
       : confidenceValue > 40
-      ? 'bg-yellow-500'
-      : 'bg-red-500';
+      ? 'bg-accent'
+      : 'bg-destructive';
 
   return (
     <div className="container mx-auto max-w-4xl">

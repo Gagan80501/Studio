@@ -31,32 +31,17 @@ export async function predictDogBreedFromImage(input: PredictDogBreedFromImageIn
   return predictDogBreedFromImageFlow(input);
 }
 
-const evaluateAdditionalImagesNeededTool = ai.defineTool({
-  name: 'evaluateAdditionalImagesNeeded',
-  description: 'Evaluates if the model needs more images to provide a confident answer based on the confidence score.',
-  inputSchema: z.object({
-    confidence: z.number().describe('The confidence score of the prediction (0-1).'),
-  }),
-  outputSchema: z.boolean().describe('Whether the model needs more images to provide a confident answer.'),
-},
-async (input) => {
-  // If the confidence is less than 0.7, return true, otherwise false.
-  return input.confidence < 0.7;
-});
-
 const prompt = ai.definePrompt({
   name: 'predictDogBreedFromImagePrompt',
   input: {schema: PredictDogBreedFromImageInputSchema},
   output: {schema: PredictDogBreedFromImageOutputSchema},
-  tools: [evaluateAdditionalImagesNeededTool],
-  prompt: `You are an expert in identifying dog breeds.  Analyze the image and predict the breed of the dog.
+  prompt: `You are an expert in identifying dog breeds. Analyze the image and predict the breed of the dog.
 
   Return a confidence score (0-1) for your prediction.
   Also, provide a brief description of the breed.
+  If your confidence is below 0.7, set the 'needsMoreImages' field to true, otherwise set it to false.
 
   Photo: {{media url=photoDataUri}}
-  \n
-  Based on the confidence score, use the evaluateAdditionalImagesNeeded tool to determine if more images are needed to provide a confident answer.
 `,
 });
 

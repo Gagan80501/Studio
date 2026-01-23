@@ -43,7 +43,7 @@ Your task is to:
 3. Write a brief, one or two-sentence description of the breed's key characteristics.
 4. Set 'needsMoreImages' to true if your confidence score is below 0.7, otherwise set it to false.
 
-Do not include any text, markdown, or commentary outside of the JSON object itself.
+IMPORTANT: Do not include any text, markdown, or commentary outside of the JSON object itself. The output must be raw JSON, not wrapped in a markdown code block.
 
 Image to analyze: {{media url=photoDataUri}}`,
 });

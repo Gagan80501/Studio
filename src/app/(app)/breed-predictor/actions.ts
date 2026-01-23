@@ -19,8 +19,9 @@ export async function predictDogBreedFromImage(
           'You have made too many requests. Please wait a minute and try again.'
         );
       }
+      // Pass the more specific error message from the flow
       throw new Error(error.message);
     }
-    throw new Error('Failed to predict dog breed. Please try again.');
+    throw new Error('Failed to predict dog breed. An unknown error occurred.');
   }
 }

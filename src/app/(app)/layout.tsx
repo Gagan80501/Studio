@@ -23,7 +23,7 @@ import { DoggoAssistantWidget } from '@/components/doggo-assistant-widget';
 const navItems = [
   { href: '/nutritious-food', label: 'Nutritious Food' },
   { href: '/marketplace', label: 'Marketplace' },
-  { href: '/breed-predictor', label: 'Breed Origins' },
+  { href: '/breed-predictor', label: 'Breed Predictor' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];

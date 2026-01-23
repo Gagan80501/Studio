@@ -9,7 +9,28 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { searchProducts } from '@/services/product-search';
 import {z} from 'genkit';
+
+const searchDogProductsTool = ai.defineTool(
+  {
+    name: 'searchDogProducts',
+    description: 'Search for dog products like food, toys, and accessories.',
+    inputSchema: z.object({ query: z.string().describe('The search query for products.') }),
+    outputSchema: z.array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        description: z.string(),
+        price: z.number(),
+      })
+    ),
+  },
+  async ({ query }) => {
+    const results = await searchProducts(query);
+    return results.map(({ id, name, description, price }) => ({ id, name, description, price }));
+  }
+);
 
 const DoggoAssistantInputSchema = z.object({
   query: z.string().describe('The user query about dog breeds, food, or marketplace information.'),
@@ -29,7 +50,16 @@ const doggoAssistantPrompt = ai.definePrompt({
   name: 'doggoAssistantPrompt',
   input: {schema: DoggoAssistantInputSchema},
   output: {schema: DoggoAssistantOutputSchema},
-  prompt: `You are a helpful dog breed assistant. Answer the following question about dog breeds, food, or marketplace information:\n\n{{query}}`,
+  tools: [searchDogProductsTool],
+  prompt: `You are a helpful and friendly dog assistant named Woofie for an online store called "WoofWise".
+Your goal is to assist users with their questions about dog breeds, and products available in the store like food, toys, and other accessories.
+
+When a user asks about products, use the 'searchDogProducts' tool to find relevant items from the store.
+When presenting product information, list the name, price, and a brief description.
+
+Be friendly and use dog-related puns where appropriate.
+
+User's question: {{query}}`,
 });
 
 const doggoAssistantFlow = ai.defineFlow(

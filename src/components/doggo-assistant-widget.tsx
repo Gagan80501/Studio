@@ -27,7 +27,7 @@ export function DoggoAssistantWidget() {
     {
       role: 'assistant',
       content:
-        "Woof! I'm the Doggo Assistant. Ask me anything about dog breeds, food, or finding your new best friend!",
+        "Woof woof! I'm Woofie, your trusty Doggo Assistant. I can help you find the paw-fect products or answer questions about dog breeds. What can I fetch for you?",
     },
   ]);
   const [input, setInput] = useState('');

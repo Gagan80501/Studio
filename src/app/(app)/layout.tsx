@@ -126,7 +126,7 @@ function Header() {
                 className="relative h-8 w-8 rounded-full"
               >
                 <Avatar className="h-8 w-8">
-                  <AvatarFallback>S</AvatarFallback>
+                  <AvatarFallback>JD</AvatarFallback>
                 </Avatar>
               </Button>
             </DropdownMenuTrigger>
@@ -134,10 +134,10 @@ function Header() {
               <DropdownMenuLabel className="font-normal">
                 <div className="flex flex-col space-y-1">
                   <p className="text-sm font-medium leading-none">
-                    suryakathyakeyaboddi
+                    Jane Doe
                   </p>
                   <p className="text-xs leading-none text-muted-foreground">
-                    suryakathyakeyaboddi@gmail.com
+                    jane.doe@example.com
                   </p>
                 </div>
               </DropdownMenuLabel>

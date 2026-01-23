@@ -29,11 +29,11 @@ export default function ProfilePage() {
       <Card>
         <CardHeader className="items-center text-center">
           <Avatar className="h-24 w-24 text-3xl">
-            <AvatarFallback>S</AvatarFallback>
+            <AvatarFallback>JD</AvatarFallback>
           </Avatar>
           <div className="flex flex-col pt-4">
             <h1 className="font-headline text-2xl font-bold">
-              suryakathyakeyaboddi
+              Jane Doe
             </h1>
             <CardDescription>
               Manage your account settings and profile information.
@@ -46,8 +46,7 @@ export default function ProfilePage() {
               <Label htmlFor="username">Username</Label>
               <Input
                 id="username"
-                defaultValue="suryakathyakeyaboddi"
-                disabled
+                defaultValue="Jane Doe"
               />
             </div>
             <div className="space-y-2">
@@ -55,8 +54,7 @@ export default function ProfilePage() {
               <Input
                 id="email"
                 type="email"
-                defaultValue="suryakathyakeyaboddi@gmail.com"
-                disabled
+                defaultValue="jane.doe@example.com"
               />
             </div>
             <div className="space-y-2">

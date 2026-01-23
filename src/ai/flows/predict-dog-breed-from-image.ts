@@ -56,6 +56,11 @@ const predictDogBreedFromImageFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
-    return output!;
+    if (!output) {
+      throw new Error(
+        'The AI failed to generate a valid prediction. Please try a clearer image.'
+      );
+    }
+    return output;
   }
 );

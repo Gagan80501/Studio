@@ -14,6 +14,11 @@ export async function predictDogBreedFromImage(
   } catch (error) {
     console.error('Error predicting dog breed:', error);
     if (error instanceof Error) {
+      if (error.message.includes('429')) {
+        throw new Error(
+          'You have made too many requests. Please wait a minute and try again.'
+        );
+      }
       throw new Error(error.message);
     }
     throw new Error('Failed to predict dog breed. Please try again.');

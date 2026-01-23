@@ -203,11 +203,17 @@ function Header() {
 }
 
 function AppLayoutContent({ children }: { children: React.ReactNode }) {
+  const [isMounted, setIsMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   return (
     <div className="relative flex min-h-screen flex-col">
       <Header />
       <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
-      <DoggoAssistantWidget />
+      {isMounted ? <DoggoAssistantWidget /> : null}
     </div>
   );
 }

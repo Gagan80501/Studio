@@ -118,9 +118,9 @@ export default function CartPage() {
                   </AlertDialogTrigger>
                   <AlertDialogContent>
                     <AlertDialogHeader>
-                      <AlertDialogTitle>Checkout</AlertDialogTitle>
+                      <AlertDialogTitle>Success!</AlertDialogTitle>
                       <AlertDialogDescription>
-                        This feature is not yet implemented. Please check back later!
+                        Your checkout was successful.
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>

@@ -5,6 +5,7 @@ import React, {
   useContext,
   useState,
   type ReactNode,
+  useCallback,
 } from 'react';
 
 interface User {
@@ -14,26 +15,30 @@ interface User {
 }
 
 interface UserContextType {
-  user: User;
+  user: User | null;
   updateUser: (newUser: Partial<User>) => void;
+  login: (user: User) => void;
+  logout: () => void;
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
-const initialUser: User = {
-  name: 'Jane Doe',
-  email: 'jane.doe@example.com',
-  country: 'India',
-};
-
 export function UserProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User>(initialUser);
+  const [user, setUser] = useState<User | null>(null);
 
-  const updateUser = (newUser: Partial<User>) => {
-    setUser((prevUser) => ({ ...prevUser, ...newUser }));
-  };
+  const updateUser = useCallback((newUser: Partial<User>) => {
+    setUser((prevUser) => (prevUser ? { ...prevUser, ...newUser } : null));
+  }, []);
 
-  const value = { user, updateUser };
+  const login = useCallback((user: User) => {
+    setUser(user);
+  }, []);
+
+  const logout = useCallback(() => {
+    setUser(null);
+  }, []);
+
+  const value = { user, updateUser, login, logout };
 
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
 }

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Dog, ShoppingCart, Menu, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { CartProvider, useCart } from '@/hooks/use-cart';
+import { useCart } from '@/hooks/use-cart';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
@@ -19,7 +19,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { DoggoAssistantWidget } from '@/components/doggo-assistant-widget';
-import { UserProvider, useUser } from '@/hooks/use-user';
+import { useUser } from '@/hooks/use-user';
 
 const navItems = [
   { href: '/nutritious-food', label: 'Nutritious Food' },
@@ -32,7 +32,7 @@ const navItems = [
 function Header() {
   const pathname = usePathname();
   const { itemCount } = useCart();
-  const { user } = useUser();
+  const { user, logout } = useUser();
   const [open, setOpen] = React.useState(false);
   const [isMounted, setIsMounted] = React.useState(false);
 
@@ -140,6 +140,7 @@ function Header() {
             </Button>
           </div>
           {isMounted ? (
+            user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
@@ -173,11 +174,16 @@ function Header() {
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem className="cursor-pointer">
+                <DropdownMenuItem onClick={logout} className="cursor-pointer">
                   Log out
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            ) : (
+              <Button asChild>
+                <Link href="/login">Login</Link>
+              </Button>
+            )
           ) : (
             <div className="relative h-8 w-8 rounded-full" />
           )}
@@ -205,10 +211,6 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
-    <CartProvider>
-      <UserProvider>
-        <AppLayoutContent>{children}</AppLayoutContent>
-      </UserProvider>
-    </CartProvider>
+    <AppLayoutContent>{children}</AppLayoutContent>
   );
 }

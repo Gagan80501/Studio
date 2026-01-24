@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -19,16 +20,21 @@ import { useUser } from '@/hooks/use-user';
 export default function ProfilePage() {
   const { toast } = useToast();
   const { user, updateUser } = useUser();
+  const router = useRouter();
 
-  const [name, setName] = useState(user.name);
-  const [email, setEmail] = useState(user.email);
-  const [country, setCountry] = useState(user.country);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [country, setCountry] = useState('');
 
   useEffect(() => {
-    setName(user.name);
-    setEmail(user.email);
-    setCountry(user.country);
-  }, [user]);
+    if (!user) {
+      router.push('/login');
+    } else {
+      setName(user.name);
+      setEmail(user.email);
+      setCountry(user.country);
+    }
+  }, [user, router]);
 
   const getInitials = (name: string) => {
     if (!name) return '';
@@ -40,12 +46,18 @@ export default function ProfilePage() {
   };
 
   const handleSaveChanges = () => {
-    updateUser({ name, email, country });
-    toast({
-      title: 'Success!',
-      description: 'Your changes have been saved.',
-    });
+    if (user) {
+      updateUser({ name, email, country });
+      toast({
+        title: 'Success!',
+        description: 'Your changes have been saved.',
+      });
+    }
   };
+
+  if (!user) {
+    return null; // or a loading spinner while redirecting
+  }
 
   return (
     <div className="container mx-auto max-w-2xl">

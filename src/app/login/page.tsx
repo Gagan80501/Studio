@@ -21,7 +21,7 @@ export default function LoginPage() {
       email: 'jane.doe@example.com',
       country: 'India',
     });
-    router.push('/');
+    router.push('/breed-predictor');
   };
 
   return (

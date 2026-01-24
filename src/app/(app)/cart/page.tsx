@@ -20,9 +20,14 @@ import {
 } from '@/components/ui/alert-dialog';
 
 export default function CartPage() {
-  const { cartItems, removeFromCart, updateQuantity, subtotal } = useCart();
+  const { cartItems, removeFromCart, updateQuantity, subtotal, clearCart } =
+    useCart();
   const shipping = 5.0;
   const total = subtotal + shipping;
+
+  const handleCheckout = () => {
+    clearCart();
+  };
 
   return (
     <div className="container mx-auto max-w-5xl p-4 sm:p-6 lg:p-8">
@@ -31,7 +36,7 @@ export default function CartPage() {
       </h1>
       {cartItems.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-border p-12 text-center">
-            <p className="mt-4 text-muted-foreground">Your cart is empty.</p>
+          <p className="mt-4 text-muted-foreground">Your cart is empty.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
@@ -67,7 +72,10 @@ export default function CartPage() {
                           min="1"
                           value={item.quantity}
                           onChange={(e) =>
-                            updateQuantity(item.id, parseInt(e.target.value, 10))
+                            updateQuantity(
+                              item.id,
+                              parseInt(e.target.value, 10)
+                            )
                           }
                           className="h-9 w-14 text-center"
                         />
@@ -124,7 +132,9 @@ export default function CartPage() {
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                      <AlertDialogAction>OK</AlertDialogAction>
+                      <AlertDialogAction onClick={handleCheckout}>
+                        OK
+                      </AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>
                 </AlertDialog>

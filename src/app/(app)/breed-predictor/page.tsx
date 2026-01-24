@@ -57,20 +57,16 @@ export default function BreedPredictorPage() {
     }
 
     startTransition(async () => {
-      try {
-        const result = await predictDogBreedFromImage(imagePreview);
-        setPrediction(result);
-      } catch (error) {
-        console.error(error);
+      const result = await predictDogBreedFromImage(imagePreview);
+      if ('error' in result) {
         toast({
           variant: 'destructive',
           title: 'Prediction Failed',
-          description:
-            error instanceof Error
-              ? error.message
-              : 'An unknown error occurred.',
+          description: result.error,
         });
         setPrediction(null);
+      } else {
+        setPrediction(result);
       }
     });
   };

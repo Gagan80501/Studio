@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PawPrint } from "lucide-react";
 
@@ -37,16 +38,16 @@ export default function AboutPage() {
         </CardHeader>
         <CardContent className="space-y-4 text-muted-foreground">
            <p>
-            <strong>Nutritious Food:</strong> We partner with top brands to offer a wide range of premium dog foods, catering to different breeds, sizes, and dietary needs.
+            <strong>Nutritious Food:</strong> We partner with top brands to offer a wide range of premium dog foods, catering to different breeds, sizes, and dietary needs. Our selection ensures your dog gets the best fuel for their active life.
           </p>
           <p>
-            <strong>Curated Marketplace:</strong> Discover unique and durable products from trusted sellers, including toys, beds, collars, and grooming supplies.
+            <strong>Curated Marketplace:</strong> Discover unique and durable products from trusted sellers, including toys, beds, collars, and grooming supplies, all vetted for quality.
           </p>
           <p>
             <strong>Breed Predictor:</strong> Have a mixed-breed dog? Our fun and easy-to-use AI-powered Breed Predictor can help you uncover your dog's unique heritage, giving you insights into their potential traits and health needs.
           </p>
            <p>
-            <strong>Expert Advice:</strong> Our Doggo Assistant is here to answer your questions, whether you're looking for the perfect chew toy or advice on a particular breed.
+            <strong>Expert Advice:</strong> Our Doggo Assistant is here to answer your questions, whether you're looking for the perfect chew toy or advice on a particular breed's behavior.
           </p>
         </CardContent>
       </Card>

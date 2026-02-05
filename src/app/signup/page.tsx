@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from "@/components/ui/button";
@@ -17,15 +18,13 @@ export default function SignupPage() {
   const [email, setEmail] = useState('');
 
   const handleSignup = () => {
-    // This is a mock signup.
-    // In a real app, you would create a new user in your database.
     if (name && email) {
         login({
             name,
             email,
-            country: '', // country can be empty initially
+            country: '',
         });
-        router.push('/');
+        router.push('/breed-predictor');
     }
   };
 

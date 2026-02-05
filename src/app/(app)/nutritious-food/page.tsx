@@ -26,7 +26,7 @@ export default function NutritiousFoodPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {foodProducts.map((product) => {
+        {foodProducts.map((product, index) => {
           const productImage = PlaceHolderImages.find(
             (img) => img.id === product.imageId
           );
@@ -39,12 +39,13 @@ export default function NutritiousFoodPage() {
               key={product.id}
               className="group flex flex-col overflow-hidden"
             >
-              <div className="relative aspect-square w-full overflow-hidden">
+              <div className="relative aspect-square w-full overflow-hidden bg-muted">
                 {productImage && (
                   <Image
                     src={productImage.imageUrl}
                     alt={product.name}
                     fill
+                    priority={index < 4}
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                     data-ai-hint={productImage.imageHint}
                   />

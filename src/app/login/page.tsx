@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from "@/components/ui/button";
@@ -15,7 +16,6 @@ export default function LoginPage() {
 
   const handleLogin = () => {
     // This is a mock login.
-    // In a real app, you would validate credentials against a backend.
     login({
       name: 'Jane Doe',
       email: 'jane.doe@example.com',
